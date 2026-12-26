@@ -167,6 +167,23 @@
   }
   .quiz .retorno.mostrar{display:block;animation:surgir .35s ease both}
 
+  .quiz .progresso{
+    margin:0 0 8px;font-size:13px;font-weight:600;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--suave)
+  }
+  .quiz .acoes{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    flex-wrap:wrap;margin-top:16px
+  }
+  .quiz button.proxima{
+    padding:11px 20px;border-radius:999px;border:0;cursor:pointer;
+    font-family:inherit;font-size:15px;font-weight:700;color:#fff;
+    background:linear-gradient(120deg,var(--cor),var(--cor2));
+    transition:transform .16s ease,box-shadow .16s ease;
+  }
+  .quiz button.proxima:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(0,0,0,.35)}
+  .quiz .placar{font-size:14px;color:var(--suave);font-weight:600}
+
   footer{
     text-align:center;color:var(--suave);padding:30px 18px 48px;line-height:1.7;font-size:14.5px;
     border-top:1px solid var(--cartao-borda);max-width:880px;margin:0 auto
@@ -194,7 +211,7 @@
   <div class="numeros">
     <div><strong>6</strong>sistemas</div>
     <div><strong>16</strong>resumos</div>
-    <div><strong>6</strong>quizzes</div>
+    <div><strong>60</strong>perguntas</div>
   </div>
 </header>
 
@@ -255,14 +272,16 @@
       </div>
     </div>
 
-    <div class="quiz" data-resposta="1">
+    <div class="quiz" data-perguntas='[{"p": "Qual válvula fica entre o átrio esquerdo e o ventrículo esquerdo?", "a": ["Tricúspide", "Mitral", "Aórtica", "Pulmonar"], "c": 1, "e": "A mitral, também chamada bicúspide. A tricúspide fica do lado direito."}, {"p": "O que gera a primeira bulha cardíaca, o B1?", "a": ["Fechamento das válvulas semilunares", "Abertura da válvula aórtica", "Fechamento das válvulas atrioventriculares", "Contração dos átrios"], "c": 2, "e": "O B1 é o fechamento da mitral e da tricúspide, no início da sístole. O B2 é o fechamento da aórtica e da pulmonar."}, {"p": "Qual é o marcapasso natural do coração?", "a": ["Nodo sinoatrial", "Nodo atrioventricular", "Feixe de His", "Fibras de Purkinje"], "c": 0, "e": "O nodo sinoatrial, no átrio direito, comanda o ritmo de 60 a 100 batimentos por minuto."}, {"p": "O débito cardíaco é calculado como:", "a": ["Pressão arterial vezes frequência", "Frequência cardíaca vezes volume sistólico", "Volume sistólico dividido pela frequência", "Pressão venosa vezes resistência"], "c": 1, "e": "Frequência vezes volume sistólico. Em repouso, cerca de 70 bpm vezes 70 mL, uns 5 litros por minuto."}, {"p": "Qual câmara do coração tem a parede mais espessa?", "a": ["Átrio direito", "Átrio esquerdo", "Ventrículo direito", "Ventrículo esquerdo"], "c": 3, "e": "O ventrículo esquerdo, porque bombeia sangue para o corpo inteiro, contra a maior pressão."}, {"p": "Por qual vaso o sangue sai do ventrículo direito?", "a": ["Artéria aorta", "Artéria pulmonar", "Veia cava", "Veia pulmonar"], "c": 1, "e": "Pela artéria pulmonar, levando sangue venoso aos pulmões. É a exceção: artéria carregando sangue pobre em oxigênio."}, {"p": "O que as veias pulmonares levam ao átrio esquerdo?", "a": ["Sangue venoso do corpo", "Sangue arterial vindo dos pulmões", "Linfa", "Sangue da artéria coronária"], "c": 1, "e": "Sangue rico em oxigênio, vindo dos pulmões. Outra exceção: veia carregando sangue arterial."}, {"p": "Onde acontece a troca de gases e nutrientes com os tecidos?", "a": ["Nas artérias", "Nas veias", "Nos capilares", "Nas arteríolas"], "c": 2, "e": "Nos capilares, que têm uma única camada de células, fina o bastante para a troca."}, {"p": "Qual estrutura impede o refluxo de sangue nas veias das pernas?", "a": ["Válvulas venosas", "Esfíncteres", "Cartilagem", "Tecido adiposo"], "c": 0, "e": "As válvulas venosas, ajudadas pela contração da panturrilha, que funciona como uma bomba."}, {"p": "Sopro cardíaco é o som de:", "a": ["Batimento acelerado", "Fluxo de sangue turbulento", "Pressão alta", "Arritmia"], "c": 1, "e": "Fluxo turbulento, por válvula estreitada, a estenose, ou que não fecha direito, a insuficiência."}]'>
       <h3>Quiz rápido · teste você</h3>
-      <p class="pergunta">Qual válvula fica entre o átrio esquerdo e o ventrículo esquerdo?</p>
-      <button class="opcao"><span class="letra">A</span>Tricúspide</button>
-      <button class="opcao"><span class="letra">B</span>Mitral</button>
-      <button class="opcao"><span class="letra">C</span>Aórtica</button>
-      <button class="opcao"><span class="letra">D</span>Pulmonar</button>
-      <p class="retorno">A mitral, também chamada bicúspide. A tricúspide fica do lado direito.</p>
+      <p class="progresso"></p>
+      <p class="pergunta"></p>
+      <div class="opcoes"></div>
+      <p class="retorno"></p>
+      <div class="acoes">
+        <button class="proxima" type="button">Próxima pergunta →</button>
+        <span class="placar"></span>
+      </div>
     </div>
   </section>
 
@@ -312,14 +331,16 @@
       </div>
     </div>
 
-    <div class="quiz" data-resposta="2">
+    <div class="quiz" data-perguntas='[{"p": "Onde acontece a troca de gases entre o ar e o sangue?", "a": ["Na traqueia", "Nos brônquios", "Nos alvéolos", "Na pleura"], "c": 2, "e": "Nos alvéolos, cercados por capilares. É ali que o oxigênio entra no sangue."}, {"p": "Quantos lobos tem o pulmão direito?", "a": ["Dois", "Três", "Quatro", "Um"], "c": 1, "e": "Três lobos. O esquerdo tem dois, porque divide espaço com o coração."}, {"p": "Qual estrutura fecha a via aérea quando engolimos?", "a": ["Epiglote", "Glote", "Úvula", "Cordas vocais"], "c": 0, "e": "A epiglote, que tampa a laringe e impede o alimento de ir para a traqueia."}, {"p": "O que impede o alvéolo de colabar?", "a": ["Muco", "Surfactante", "Pleura", "Cartilagem"], "c": 1, "e": "O surfactante, que diminui a tensão superficial dentro do alvéolo."}, {"p": "Qual é o principal músculo da inspiração?", "a": ["Intercostal interno", "Diafragma", "Peitoral maior", "Abdominal"], "c": 1, "e": "O diafragma. Ao contrair, ele desce, a caixa torácica expande e o ar entra."}, {"p": "A expiração em repouso é:", "a": ["Ativa, com contração do diafragma", "Passiva, pelo relaxamento", "Feita pelos abdominais", "Controlada pela laringe"], "c": 1, "e": "Passiva. O diafragma relaxa, o pulmão volta ao tamanho e o ar sai sozinho."}, {"p": "Quem carrega o oxigênio no sangue?", "a": ["Plaqueta", "Leucócito", "Hemoglobina", "Albumina"], "c": 2, "e": "A hemoglobina, dentro da hemácia. Cada molécula carrega até quatro oxigênios."}, {"p": "O centro respiratório, no tronco encefálico, responde principalmente a:", "a": ["Oxigênio baixo", "Gás carbônico alto", "Pressão arterial", "Temperatura"], "c": 1, "e": "Ao gás carbônico. É o aumento dele que dispara a vontade de respirar."}, {"p": "Qual membrana reveste os pulmões e reduz o atrito?", "a": ["Pericárdio", "Peritônio", "Pleura", "Meninge"], "c": 2, "e": "A pleura, com suas duas camadas e um fio de líquido entre elas."}, {"p": "Na asma, o problema principal é:", "a": ["Alvéolo cheio de líquido", "Bronquíolo estreitado", "Pleura inflamada", "Diafragma fraco"], "c": 1, "e": "O bronquíolo estreita e dificulta principalmente a saída do ar, gerando os sibilos, o chiado."}]'>
       <h3>Quiz rápido · teste você</h3>
-      <p class="pergunta">Onde acontece a troca de gases entre o ar e o sangue?</p>
-      <button class="opcao"><span class="letra">A</span>Na traqueia</button>
-      <button class="opcao"><span class="letra">B</span>Nos brônquios</button>
-      <button class="opcao"><span class="letra">C</span>Nos alvéolos</button>
-      <button class="opcao"><span class="letra">D</span>Na pleura</button>
-      <p class="retorno">Nos alvéolos, cercados por capilares. É ali que o oxigênio entra no sangue.</p>
+      <p class="progresso"></p>
+      <p class="pergunta"></p>
+      <div class="opcoes"></div>
+      <p class="retorno"></p>
+      <div class="acoes">
+        <button class="proxima" type="button">Próxima pergunta →</button>
+        <span class="placar"></span>
+      </div>
     </div>
   </section>
 
@@ -368,14 +389,16 @@
       </div>
     </div>
 
-    <div class="quiz" data-resposta="0">
+    <div class="quiz" data-perguntas='[{"p": "Qual estrutura acelera a condução do impulso nervoso?", "a": ["Bainha de mielina", "Dendrito", "Sinapse", "Corpo celular"], "c": 0, "e": "A bainha de mielina isola o axônio e faz o impulso saltar, bem mais rápido."}, {"p": "Qual parte do neurônio recebe os estímulos?", "a": ["Axônio", "Dendritos", "Terminal sináptico", "Nodo de Ranvier"], "c": 1, "e": "Os dendritos recebem, o corpo celular processa e o axônio transmite."}, {"p": "Na sinapse, o sinal passa de um neurônio a outro por:", "a": ["Eletricidade direta", "Neurotransmissores", "Hormônios do sangue", "Íons de cálcio no osso"], "c": 1, "e": "Por neurotransmissores, como dopamina, serotonina e acetilcolina, liberados na fenda sináptica."}, {"p": "Qual estrutura é responsável pelo equilíbrio e pela coordenação?", "a": ["Cérebro", "Cerebelo", "Hipotálamo", "Medula"], "c": 1, "e": "O cerebelo. Lesão nele causa marcha cambaleante e movimentos descoordenados."}, {"p": "Onde fica o controle da respiração e da frequência cardíaca?", "a": ["Córtex cerebral", "Tronco encefálico", "Cerebelo", "Tálamo"], "c": 1, "e": "No tronco encefálico, que comanda as funções vitais automáticas."}, {"p": "O sistema simpático é o sistema de:", "a": ["Repouso e digestão", "Luta ou fuga", "Sono profundo", "Memória"], "c": 1, "e": "Luta ou fuga: acelera o coração, dilata a pupila e prepara o corpo para agir."}, {"p": "Qual estrutura controla temperatura, fome e sede?", "a": ["Hipófise", "Hipotálamo", "Amígdala", "Hipocampo"], "c": 1, "e": "O hipotálamo, que também comanda a hipófise e vários hormônios."}, {"p": "A área de Broca, ligada à produção da fala, fica em geral:", "a": ["No hemisfério esquerdo", "No hemisfério direito", "No cerebelo", "No tronco encefálico"], "c": 0, "e": "No hemisfério esquerdo, na maioria das pessoas. Por isso AVC ali costuma afetar a linguagem."}, {"p": "O reflexo patelar testa principalmente:", "a": ["O córtex motor", "O arco reflexo e a medula lombar", "O cerebelo", "O nervo óptico"], "c": 1, "e": "O arco reflexo: receptor, nervo sensitivo, medula, nervo motor e músculo, sem passar pelo cérebro."}, {"p": "Na esclerose múltipla, o que é atacado?", "a": ["O corpo celular", "A bainha de mielina", "A sinapse", "O dendrito"], "c": 1, "e": "A mielina do sistema nervoso central, e o impulso fica lento ou falha."}]'>
       <h3>Quiz rápido · teste você</h3>
-      <p class="pergunta">Qual estrutura acelera a condução do impulso nervoso?</p>
-      <button class="opcao"><span class="letra">A</span>Bainha de mielina</button>
-      <button class="opcao"><span class="letra">B</span>Dendrito</button>
-      <button class="opcao"><span class="letra">C</span>Sinapse</button>
-      <button class="opcao"><span class="letra">D</span>Corpo celular</button>
-      <p class="retorno">A bainha de mielina isola o axônio e faz o impulso saltar, bem mais rápido.</p>
+      <p class="progresso"></p>
+      <p class="pergunta"></p>
+      <div class="opcoes"></div>
+      <p class="retorno"></p>
+      <div class="acoes">
+        <button class="proxima" type="button">Próxima pergunta →</button>
+        <span class="placar"></span>
+      </div>
     </div>
   </section>
 
@@ -411,14 +434,16 @@
       </div>
     </div>
 
-    <div class="quiz" data-resposta="3">
+    <div class="quiz" data-perguntas='[{"p": "Onde a maior parte dos nutrientes é absorvida?", "a": ["Estômago", "Esôfago", "Intestino grosso", "Intestino delgado"], "c": 3, "e": "No intestino delgado, graças às vilosidades que multiplicam a superfície de absorção."}, {"p": "Qual é a função da bile?", "a": ["Digerir proteínas", "Emulsificar gorduras", "Absorver água", "Produzir insulina"], "c": 1, "e": "Emulsificar a gordura em gotinhas, para as enzimas conseguirem agir."}, {"p": "Onde a bile é produzida e onde é armazenada?", "a": ["Vesícula produz, fígado armazena", "Fígado produz, vesícula armazena", "Pâncreas produz, fígado armazena", "Estômago produz, vesícula armazena"], "c": 1, "e": "O fígado produz e a vesícula biliar armazena e concentra."}, {"p": "Quais hormônios o pâncreas produz?", "a": ["Adrenalina e cortisol", "Insulina e glucagon", "Tiroxina e calcitonina", "Estrogênio e progesterona"], "c": 1, "e": "Insulina, que baixa a glicose, e glucagon, que sobe. O pâncreas também faz enzimas digestivas."}, {"p": "Qual ácido o estômago produz para a digestão?", "a": ["Ácido sulfúrico", "Ácido clorídrico", "Ácido lático", "Ácido úrico"], "c": 1, "e": "Ácido clorídrico, que ativa a pepsina e mata boa parte dos microrganismos do alimento."}, {"p": "As três partes do intestino delgado, em ordem, são:", "a": ["Íleo, jejuno e duodeno", "Duodeno, jejuno e íleo", "Jejuno, duodeno e íleo", "Duodeno, íleo e jejuno"], "c": 1, "e": "Duodeno, jejuno e íleo. No duodeno chegam a bile e o suco pancreático."}, {"p": "Qual é a principal função do intestino grosso?", "a": ["Absorver glicose", "Absorver água e formar as fezes", "Produzir enzimas", "Digerir gorduras"], "c": 1, "e": "Absorver água e sais, formando as fezes. Também abriga a microbiota intestinal."}, {"p": "O refluxo acontece quando:", "a": ["A bile volta ao fígado", "O ácido do estômago volta ao esôfago", "O alimento para no intestino", "O pâncreas inflama"], "c": 1, "e": "O ácido sobe para o esôfago, que não tem a proteção do estômago, e causa azia."}, {"p": "Qual órgão metaboliza remédios e desintoxica o sangue?", "a": ["Rim", "Baço", "Fígado", "Pâncreas"], "c": 2, "e": "O fígado, a grande usina química do corpo."}, {"p": "A digestão do amido começa:", "a": ["No estômago", "Na boca, com a amilase salivar", "No duodeno", "No intestino grosso"], "c": 1, "e": "Na boca, pela amilase da saliva. A de proteínas começa no estômago."}]'>
       <h3>Quiz rápido · teste você</h3>
-      <p class="pergunta">Onde a maior parte dos nutrientes é absorvida?</p>
-      <button class="opcao"><span class="letra">A</span>Estômago</button>
-      <button class="opcao"><span class="letra">B</span>Esôfago</button>
-      <button class="opcao"><span class="letra">C</span>Intestino grosso</button>
-      <button class="opcao"><span class="letra">D</span>Intestino delgado</button>
-      <p class="retorno">No intestino delgado, graças às vilosidades que multiplicam a superfície de absorção.</p>
+      <p class="progresso"></p>
+      <p class="pergunta"></p>
+      <div class="opcoes"></div>
+      <p class="retorno"></p>
+      <div class="acoes">
+        <button class="proxima" type="button">Próxima pergunta →</button>
+        <span class="placar"></span>
+      </div>
     </div>
   </section>
 
@@ -453,14 +478,16 @@
       </div>
     </div>
 
-    <div class="quiz" data-resposta="1">
+    <div class="quiz" data-perguntas='[{"p": "Qual é a unidade funcional do rim?", "a": ["Alvéolo", "Néfron", "Neurônio", "Vilosidade"], "c": 1, "e": "O néfron, formado por glomérulo e túbulos. Cada rim tem cerca de um milhão deles."}, {"p": "Onde o sangue é filtrado no rim?", "a": ["Nos túbulos", "No glomérulo", "Na bexiga", "No ureter"], "c": 1, "e": "No glomérulo, um novelo de capilares. Nos túbulos, água e sais úteis voltam ao sangue."}, {"p": "Qual hormônio o rim produz para estimular as hemácias?", "a": ["Insulina", "Eritropoetina", "Adrenalina", "Renina apenas"], "c": 1, "e": "A eritropoetina. Por isso doença renal crônica costuma dar anemia."}, {"p": "Quantos néfrons tem, em média, cada rim?", "a": ["Cem mil", "Um milhão", "Dez milhões", "Mil"], "c": 1, "e": "Cerca de um milhão de néfrons por rim."}, {"p": "Qual estrutura leva a urina do rim até a bexiga?", "a": ["Uretra", "Ureter", "Ducto coletor", "Veia renal"], "c": 1, "e": "O ureter, empurrando a urina por peristaltismo. A uretra é a saída da bexiga."}, {"p": "Quanto a bexiga armazena, em média?", "a": ["100 mL", "400 a 600 mL", "2 litros", "50 mL"], "c": 1, "e": "Cerca de 400 a 600 mL antes da vontade forte de urinar."}, {"p": "Por que infecção urinária é mais comum na mulher?", "a": ["Bexiga menor", "Uretra mais curta", "Rim mais fraco", "Urina mais ácida"], "c": 1, "e": "A uretra feminina é curta, e a bactéria chega à bexiga com mais facilidade."}, {"p": "Além de filtrar, o rim ajuda a controlar:", "a": ["A visão", "A pressão arterial e os sais do sangue", "A temperatura", "A digestão"], "c": 1, "e": "Pressão arterial, água, sódio, potássio e o equilíbrio ácido do sangue."}, {"p": "O rim também é importante para:", "a": ["Produzir bile", "Ativar a vitamina D", "Fazer hemoglobina", "Guardar glicose"], "c": 1, "e": "Ativar a vitamina D, essencial para o osso absorver cálcio."}, {"p": "Pedra no ureter causa classicamente:", "a": ["Dor lombar leve", "Cólica renal intensa irradiando para a virilha", "Azia", "Dor de cabeça"], "c": 1, "e": "Cólica renal: dor forte em onda, do flanco para a virilha, com náusea."}]'>
       <h3>Quiz rápido · teste você</h3>
-      <p class="pergunta">Qual é a unidade funcional do rim?</p>
-      <button class="opcao"><span class="letra">A</span>Alvéolo</button>
-      <button class="opcao"><span class="letra">B</span>Néfron</button>
-      <button class="opcao"><span class="letra">C</span>Neurônio</button>
-      <button class="opcao"><span class="letra">D</span>Vilosidade</button>
-      <p class="retorno">O néfron, formado por glomérulo e túbulos. Cada rim tem cerca de um milhão deles.</p>
+      <p class="progresso"></p>
+      <p class="pergunta"></p>
+      <div class="opcoes"></div>
+      <p class="retorno"></p>
+      <div class="acoes">
+        <button class="proxima" type="button">Próxima pergunta →</button>
+        <span class="placar"></span>
+      </div>
     </div>
   </section>
 
@@ -510,14 +537,16 @@
       </div>
     </div>
 
-    <div class="quiz" data-resposta="2">
+    <div class="quiz" data-perguntas='[{"p": "O que liga músculo a osso?", "a": ["Ligamento", "Cartilagem", "Tendão", "Fáscia"], "c": 2, "e": "O tendão. Ligamento liga osso a osso, estabilizando a articulação."}, {"p": "Quantos ossos tem o adulto?", "a": ["186", "206", "226", "256"], "c": 1, "e": "206 ossos. O bebê nasce com mais, e vários se fundem ao crescer."}, {"p": "Onde são produzidas as células do sangue?", "a": ["No fígado", "Na medula óssea", "No baço apenas", "Nos linfonodos"], "c": 1, "e": "Na medula óssea, dentro dos ossos, principalmente os chatos e as pontas dos longos."}, {"p": "Qual célula forma osso novo?", "a": ["Osteoclasto", "Osteoblasto", "Condroblasto", "Fibroblasto"], "c": 1, "e": "O osteoblasto forma; o osteoclasto reabsorve. O osso está sempre se remodelando."}, {"p": "Na osteoporose acontece:", "a": ["Formação maior que reabsorção", "Reabsorção maior que formação", "Inflamação da articulação", "Ruptura de tendão"], "c": 1, "e": "A reabsorção vence, o osso fica poroso e fratura fácil, como no colo do fêmur."}, {"p": "Qual tipo de músculo é estriado e involuntário?", "a": ["Esquelético", "Cardíaco", "Liso", "Todos"], "c": 1, "e": "O cardíaco, que só existe no coração. O esquelético é voluntário e o liso é involuntário sem estrias."}, {"p": "A contração muscular depende de:", "a": ["Actina, miosina, cálcio e ATP", "Colágeno e elastina", "Insulina e glucagon", "Hemoglobina"], "c": 0, "e": "Actina e miosina deslizando, com cálcio liberando o sítio e ATP dando energia."}, {"p": "Joelho e ombro são articulações do tipo:", "a": ["Fibrosa", "Cartilaginosa", "Sinovial", "Imóvel"], "c": 2, "e": "Sinoviais, móveis, com líquido sinovial lubrificando."}, {"p": "As suturas do crânio são articulações:", "a": ["Sinoviais", "Fibrosas e imóveis", "Cartilaginosas", "Esféricas"], "c": 1, "e": "Fibrosas e imóveis no adulto, protegendo o encéfalo como uma caixa rígida."}, {"p": "Na miastenia gravis, o problema está:", "a": ["No osso", "Na comunicação entre nervo e músculo", "Na cartilagem", "No tendão"], "c": 1, "e": "Na junção neuromuscular: o sinal não chega direito e surge fraqueza que piora ao longo do dia."}]'>
       <h3>Quiz rápido · teste você</h3>
-      <p class="pergunta">O que liga músculo a osso?</p>
-      <button class="opcao"><span class="letra">A</span>Ligamento</button>
-      <button class="opcao"><span class="letra">B</span>Cartilagem</button>
-      <button class="opcao"><span class="letra">C</span>Tendão</button>
-      <button class="opcao"><span class="letra">D</span>Fáscia</button>
-      <p class="retorno">O tendão. Ligamento liga osso a osso, estabilizando a articulação.</p>
+      <p class="progresso"></p>
+      <p class="pergunta"></p>
+      <div class="opcoes"></div>
+      <p class="retorno"></p>
+      <div class="acoes">
+        <button class="proxima" type="button">Próxima pergunta →</button>
+        <span class="placar"></span>
+      </div>
     </div>
   </section>
 </main>
@@ -562,18 +591,75 @@
     });
   });
 
-  // Quiz: marca certo ou errado e mostra a explicação
+  // Quiz: 10 perguntas por sistema, em ordem sorteada a cada visita,
+  // com correção imediata, explicação e placar de acertos
+  const LETRAS = ['A', 'B', 'C', 'D'];
   document.querySelectorAll('.quiz').forEach(function(quiz){
-    const correta = parseInt(quiz.dataset.resposta, 10);
-    const opcoes = quiz.querySelectorAll('button.opcao');
-    opcoes.forEach(function(opcao, indice){
-      opcao.addEventListener('click', function(){
-        opcoes.forEach(o => o.classList.remove('certa','errada'));
-        opcoes[correta].classList.add('certa');
-        if (indice !== correta) opcao.classList.add('errada');
-        quiz.querySelector('.retorno').classList.add('mostrar');
+    const perguntas = JSON.parse(quiz.dataset.perguntas);
+    // Embaralha as perguntas para não repetir sempre a mesma ordem
+    for (let i = perguntas.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [perguntas[i], perguntas[j]] = [perguntas[j], perguntas[i]];
+    }
+    let atual = 0, acertos = 0, respondidas = 0;
+    const progresso = quiz.querySelector('.progresso');
+    const enunciado = quiz.querySelector('.pergunta');
+    const caixaOpcoes = quiz.querySelector('.opcoes');
+    const retorno = quiz.querySelector('.retorno');
+    const botaoProxima = quiz.querySelector('.proxima');
+    const placar = quiz.querySelector('.placar');
+
+    function mostrar(){
+      const item = perguntas[atual];
+      progresso.textContent = 'Pergunta ' + (atual + 1) + ' de ' + perguntas.length;
+      enunciado.textContent = item.p;
+      retorno.textContent = '';
+      retorno.classList.remove('mostrar');
+      caixaOpcoes.innerHTML = '';
+      item.a.forEach(function(texto, indice){
+        const opcao = document.createElement('button');
+        opcao.type = 'button';
+        opcao.className = 'opcao';
+        const letra = document.createElement('span');
+        letra.className = 'letra';
+        letra.textContent = LETRAS[indice];
+        opcao.appendChild(letra);
+        opcao.appendChild(document.createTextNode(texto));
+        opcao.addEventListener('click', function(){
+          if (caixaOpcoes.dataset.respondida) return;
+          caixaOpcoes.dataset.respondida = 'sim';
+          respondidas++;
+          const opcoes = caixaOpcoes.querySelectorAll('button.opcao');
+          opcoes[item.c].classList.add('certa');
+          if (indice === item.c) {
+            acertos++;
+          } else {
+            opcao.classList.add('errada');
+          }
+          retorno.textContent = item.e;
+          retorno.classList.add('mostrar');
+          placar.textContent = 'Acertos: ' + acertos + ' de ' + respondidas;
+          botaoProxima.textContent = atual === perguntas.length - 1
+            ? 'Recomeçar o quiz ↺' : 'Próxima pergunta →';
+        });
+        caixaOpcoes.appendChild(opcao);
       });
+      delete caixaOpcoes.dataset.respondida;
+      botaoProxima.textContent = atual === perguntas.length - 1
+        ? 'Recomeçar o quiz ↺' : 'Próxima pergunta →';
+    }
+
+    botaoProxima.addEventListener('click', function(){
+      if (atual === perguntas.length - 1) {
+        atual = 0; acertos = 0; respondidas = 0;
+        placar.textContent = '';
+      } else {
+        atual++;
+      }
+      mostrar();
     });
+
+    mostrar();
   });
 </script>
 </body>

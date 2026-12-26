@@ -17,7 +17,7 @@ Transformar o conteúdo de anatomia e fisiologia em resumos curtos e navegáveis
 - Menu por sistema, um de cada vez.
 - Cartões de resumo que abrem ao clicar.
 - Caixa "Na clínica" ligando o conteúdo à prática médica.
-- Quiz de múltipla escolha por sistema, com correção e explicação na hora.
+- Quiz de múltipla escolha por sistema, com correção e explicação na hora: **60 perguntas no total, 10 por sistema**, em ordem sorteada a cada visita, com botão de próxima pergunta e placar de acertos.
 
 ## Tecnologias
 HTML, CSS e JavaScript puros, em um único arquivo, sem dependências. Funciona no celular e no computador.
