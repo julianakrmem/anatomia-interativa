@@ -12,12 +12,18 @@ Transformar o conteúdo de anatomia e fisiologia em resumos curtos e navegáveis
 - **Digestório:** trajeto do alimento, fígado, vesícula e pâncreas.
 - **Urinário:** rins e néfron, ureteres, bexiga e uretra.
 - **Musculoesquelético:** ossos, músculos e articulações.
+- **Endócrino:** hipófise, tireoide e paratireoides, suprarrenais, pâncreas endócrino e diabetes.
+- **Reprodutor:** feminino, ciclo menstrual, masculino, gestação e parto.
+- **Linfático e Imune:** linfa e vasos, linfonodos, baço, timo e tonsilas, imunidade inata e adaptativa.
+- **Tegumentar:** camadas da pele, funções, glândulas, pelos e unhas, melanina e câncer de pele.
+
+São os **10 sistemas** do corpo humano, com **32 resumos** no total.
 
 ## Como funciona
 - Menu por sistema, um de cada vez.
 - Cartões de resumo que abrem ao clicar.
 - Caixa "Na clínica" ligando o conteúdo à prática médica.
-- Quiz de múltipla escolha por sistema, com correção e explicação na hora: **60 perguntas no total, 10 por sistema**, em ordem sorteada a cada visita, com botão de próxima pergunta e placar de acertos.
+- Quiz de múltipla escolha por sistema, com correção e explicação na hora: **200 perguntas no total, 20 por sistema**, em ordem sorteada a cada visita, com botão de próxima pergunta e placar de acertos.
 
 ## Tecnologias
 HTML, CSS e JavaScript puros, em um único arquivo, sem dependências. Funciona no celular e no computador.
