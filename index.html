@@ -3,71 +3,219 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Resumos interativos de anatomia e fisiologia por sistema do corpo humano, com cartões e quiz. Por Juliana Carmem Costa.">
 <title>Anatomia Interativa — Resumos de Anatomia e Fisiologia</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🫀</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --fundo:#0f172a; --cartao:#1e293b; --texto:#e2e8f0; --suave:#94a3b8;
-    --destaque:#38bdf8; --verde:#34d399; --vermelho:#f87171; --borda:#334155;
+    --fundo:#0b1220; --fundo2:#0f1a2e; --cartao:rgba(255,255,255,.045);
+    --cartao-borda:rgba(255,255,255,.09); --texto:#eef2f7; --suave:#9fb0c3;
+    --verde:#34d399; --vermelho:#fb7185;
+    --sombra:0 18px 40px rgba(0,0,0,.35);
+    --cor:#fb7185; --cor2:#f43f5e; /* cor do sistema ativo, trocada pelo JavaScript */
   }
   *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--fundo);color:var(--texto)}
-  header{padding:28px 20px 8px;text-align:center}
-  header h1{margin:0;font-size:30px}
-  header p{color:var(--suave);margin:8px auto 0;max-width:620px;line-height:1.5}
-  nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:18px 16px}
-  nav button{background:var(--cartao);color:var(--texto);border:1px solid var(--borda);
-    padding:9px 16px;border-radius:999px;cursor:pointer;font-size:15px}
-  nav button.ativo{background:var(--destaque);color:#082f49;border-color:var(--destaque);font-weight:700}
-  main{max-width:860px;margin:0 auto;padding:8px 16px 60px}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--texto);
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    background:
+      radial-gradient(900px 480px at 15% -10%, rgba(56,189,248,.16), transparent 60%),
+      radial-gradient(800px 460px at 90% 0%, rgba(244,63,94,.13), transparent 60%),
+      linear-gradient(180deg,var(--fundo2),var(--fundo) 340px);
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:rgba(56,189,248,.35)}
+
+  header{padding:52px 20px 6px;text-align:center}
+  .selo{
+    display:inline-block;padding:6px 14px;border-radius:999px;font-size:12.5px;
+    letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#bae6fd;
+    border:1px solid rgba(125,211,252,.35);background:rgba(56,189,248,.10);
+  }
+  header h1{
+    font-family:'Fraunces',Georgia,serif;font-weight:700;letter-spacing:-.01em;
+    font-size:clamp(36px,7vw,56px);line-height:1.05;margin:18px 0 0;
+    background:linear-gradient(92deg,#fda4af 0%,#fbbf24 45%,#7dd3fc 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  header p{color:var(--suave);margin:16px auto 0;max-width:600px;line-height:1.65;font-size:16.5px}
+  .numeros{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+  .numeros div{
+    padding:10px 18px;border-radius:14px;background:var(--cartao);
+    border:1px solid var(--cartao-borda);backdrop-filter:blur(8px);
+    font-size:13.5px;color:var(--suave)
+  }
+  .numeros strong{display:block;font-size:20px;color:var(--texto);font-family:'Fraunces',serif}
+
+  nav{
+    position:sticky;top:0;z-index:10;display:flex;gap:8px;justify-content:flex-start;
+    padding:14px 16px;margin-top:26px;overflow-x:auto;scrollbar-width:none;
+    background:rgba(11,18,32,.72);backdrop-filter:blur(14px);
+    border-top:1px solid var(--cartao-borda);border-bottom:1px solid var(--cartao-borda);
+  }
+  nav::-webkit-scrollbar{display:none}
+  @media(min-width:900px){nav{justify-content:center}}
+  nav button{
+    flex:0 0 auto;background:var(--cartao);color:var(--texto);
+    border:1px solid var(--cartao-borda);padding:10px 18px;border-radius:999px;
+    cursor:pointer;font-size:15px;font-family:inherit;font-weight:500;
+    transition:transform .18s ease,background .18s ease,border-color .18s ease;
+  }
+  nav button:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.25)}
+  nav button.ativo{
+    background:linear-gradient(120deg,var(--cor),var(--cor2));color:#fff;border-color:transparent;
+    font-weight:700;box-shadow:0 8px 22px rgba(0,0,0,.35)
+  }
+  nav button:focus-visible,.cartao:focus-visible,.quiz button.opcao:focus-visible{
+    outline:2px solid #7dd3fc;outline-offset:3px
+  }
+
+  main{max-width:880px;margin:0 auto;padding:10px 18px 70px}
   .sistema{display:none}
-  .sistema.ativo{display:block}
-  .sistema h2{font-size:24px;margin:14px 0 4px}
-  .sistema .intro{color:var(--suave);line-height:1.6}
-  .cartao{background:var(--cartao);border:1px solid var(--borda);border-radius:14px;
-    padding:16px 18px;margin:14px 0;cursor:pointer}
-  .cartao h3{margin:0;font-size:17px;display:flex;justify-content:space-between;align-items:center}
-  .cartao h3 span{color:var(--destaque);font-size:14px}
-  .cartao .corpo{display:none;margin-top:10px;color:var(--texto);line-height:1.65}
-  .cartao.aberto .corpo{display:block}
-  .cartao ul{margin:8px 0;padding-left:20px}
-  .clinica{background:#082f49;border-left:4px solid var(--destaque);border-radius:8px;
-    padding:10px 14px;margin-top:10px;line-height:1.6}
-  .quiz{background:var(--cartao);border:1px solid var(--borda);border-radius:14px;padding:18px;margin:22px 0}
-  .quiz h3{margin:0 0 12px}
-  .quiz .pergunta{font-weight:600;line-height:1.5}
-  .quiz button.opcao{display:block;width:100%;text-align:left;margin:8px 0;padding:11px 14px;
-    background:#0f172a;color:var(--texto);border:1px solid var(--borda);border-radius:10px;cursor:pointer;font-size:15px}
-  .quiz button.opcao.certa{border-color:var(--verde);background:#052e22}
-  .quiz button.opcao.errada{border-color:var(--vermelho);background:#3b0a0a}
-  .quiz .retorno{margin-top:10px;line-height:1.6;color:var(--suave);display:none}
-  .quiz .retorno.mostrar{display:block}
-  footer{text-align:center;color:var(--suave);padding:24px 16px 40px;line-height:1.6;font-size:14px}
-  footer a{color:var(--destaque)}
+  .sistema.ativo{display:block;animation:surgir .45s ease both}
+  @keyframes surgir{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .cabeca{display:flex;align-items:center;gap:16px;margin:30px 0 6px}
+  .cabeca .icone{
+    flex:0 0 auto;width:62px;height:62px;border-radius:19px;font-size:31px;
+    display:grid;place-items:center;
+    background:linear-gradient(140deg,var(--cor),var(--cor2));
+    box-shadow:0 12px 26px rgba(0,0,0,.35)
+  }
+  .sistema h2{
+    font-family:'Fraunces',Georgia,serif;font-weight:700;letter-spacing:-.01em;
+    font-size:clamp(27px,5vw,36px);margin:0;line-height:1.1
+  }
+  .sistema .intro{color:var(--suave);line-height:1.7;font-size:16.5px;margin:12px 0 4px}
+
+  .cartao{
+    background:var(--cartao);border:1px solid var(--cartao-borda);border-radius:20px;
+    padding:20px 22px;margin:16px 0;cursor:pointer;backdrop-filter:blur(8px);
+    transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+  }
+  .cartao:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.22);box-shadow:var(--sombra)}
+  .cartao.aberto{border-color:var(--cor)}
+  .cartao h3{
+    margin:0;font-size:18px;font-weight:600;display:flex;justify-content:space-between;
+    align-items:center;gap:14px
+  }
+  .cartao h3 .seta{
+    flex:0 0 auto;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+    font-size:14px;color:#fff;background:linear-gradient(140deg,var(--cor),var(--cor2));
+    transition:transform .3s ease
+  }
+  .cartao.aberto h3 .seta{transform:rotate(180deg)}
+  .cartao .corpo{
+    display:grid;grid-template-rows:0fr;opacity:0;
+    transition:grid-template-rows .38s ease,opacity .3s ease,margin .3s ease;
+  }
+  .cartao.aberto .corpo{grid-template-rows:1fr;opacity:1;margin-top:12px}
+  .cartao .corpo>div{overflow:hidden;min-height:0}
+  .cartao p{margin:0 0 10px;line-height:1.7}
+  .cartao ul{margin:6px 0 4px;padding:0;list-style:none}
+  .cartao li{position:relative;padding-left:24px;margin:9px 0;line-height:1.65}
+  .cartao li::before{
+    content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;
+    background:linear-gradient(140deg,var(--cor),var(--cor2))
+  }
+  .cartao strong{color:#fff}
+  .clinica{
+    background:linear-gradient(120deg,rgba(56,189,248,.14),rgba(56,189,248,.05));
+    border:1px solid rgba(125,211,252,.28);border-left:4px solid #38bdf8;
+    border-radius:14px;padding:13px 16px;margin-top:14px;line-height:1.65
+  }
+  .clinica strong{color:#7dd3fc}
+
+  .quiz{
+    margin:26px 0 6px;padding:22px;border-radius:22px;position:relative;overflow:hidden;
+    background:linear-gradient(150deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+    border:1px solid var(--cartao-borda);box-shadow:var(--sombra)
+  }
+  .quiz::before{
+    content:"";position:absolute;inset:0 0 auto;height:5px;
+    background:linear-gradient(90deg,var(--cor),var(--cor2))
+  }
+  .quiz h3{
+    margin:2px 0 14px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--suave);font-weight:700
+  }
+  .quiz .pergunta{font-weight:600;line-height:1.55;font-size:17.5px;margin:0 0 6px}
+  .quiz button.opcao{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:10px 0;
+    padding:13px 16px;background:rgba(11,18,32,.55);color:var(--texto);
+    border:1px solid var(--cartao-borda);border-radius:14px;cursor:pointer;
+    font-size:15.5px;font-family:inherit;
+    transition:transform .16s ease,border-color .16s ease,background .16s ease;
+  }
+  .quiz button.opcao:hover{transform:translateX(3px);border-color:rgba(255,255,255,.28)}
+  .quiz button.opcao .letra{
+    flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+    font-size:13px;font-weight:700;border:1px solid var(--cartao-borda);color:var(--suave)
+  }
+  .quiz button.opcao.certa{border-color:var(--verde);background:rgba(52,211,153,.14)}
+  .quiz button.opcao.certa .letra{background:var(--verde);border-color:var(--verde);color:#052e22}
+  .quiz button.opcao.errada{border-color:var(--vermelho);background:rgba(251,113,133,.13)}
+  .quiz button.opcao.errada .letra{background:var(--vermelho);border-color:var(--vermelho);color:#3b0a14}
+  .quiz .retorno{
+    margin:14px 0 0;line-height:1.65;color:#cbd5e1;display:none;
+    padding:13px 16px;border-radius:14px;background:rgba(52,211,153,.10);
+    border:1px solid rgba(52,211,153,.30)
+  }
+  .quiz .retorno.mostrar{display:block;animation:surgir .35s ease both}
+
+  footer{
+    text-align:center;color:var(--suave);padding:30px 18px 48px;line-height:1.7;font-size:14.5px;
+    border-top:1px solid var(--cartao-borda);max-width:880px;margin:0 auto
+  }
+  footer strong{color:var(--texto)}
+  footer a{color:#7dd3fc;text-decoration:none}
+  footer a:hover{text-decoration:underline}
+
+  @media(max-width:560px){
+    header{padding-top:38px}
+    .cabeca .icone{width:52px;height:52px;font-size:26px;border-radius:16px}
+    .cartao,.quiz{padding:18px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+  }
 </style>
 </head>
 <body>
 <header>
-  <h1>🫀 Anatomia Interativa</h1>
-  <p>Resumos de anatomia e fisiologia por sistema do corpo humano. Clique em cada cartão para abrir o resumo e responda o quiz no fim de cada sistema.</p>
+  <span class="selo">Medicina · Terapia Ocupacional</span>
+  <h1>Anatomia Interativa</h1>
+  <p>Resumos de anatomia e fisiologia por sistema do corpo humano. Toque em cada cartão para abrir o resumo, veja a ligação com a clínica e responda o quiz no fim de cada sistema.</p>
+  <div class="numeros">
+    <div><strong>6</strong>sistemas</div>
+    <div><strong>16</strong>resumos</div>
+    <div><strong>6</strong>quizzes</div>
+  </div>
 </header>
 
 <nav id="menu">
-  <button data-sistema="cardiovascular" class="ativo">❤️ Cardiovascular</button>
-  <button data-sistema="respiratorio">🫁 Respiratório</button>
-  <button data-sistema="nervoso">🧠 Nervoso</button>
-  <button data-sistema="digestorio">🍽️ Digestório</button>
-  <button data-sistema="urinario">💧 Urinário</button>
-  <button data-sistema="musculoesqueletico">🦴 Musculoesquelético</button>
+  <button data-sistema="cardiovascular" data-cor="#fb7185" data-cor2="#e11d48" class="ativo">❤️ Cardiovascular</button>
+  <button data-sistema="respiratorio" data-cor="#38bdf8" data-cor2="#0284c7">🫁 Respiratório</button>
+  <button data-sistema="nervoso" data-cor="#a78bfa" data-cor2="#7c3aed">🧠 Nervoso</button>
+  <button data-sistema="digestorio" data-cor="#fbbf24" data-cor2="#d97706">🍽️ Digestório</button>
+  <button data-sistema="urinario" data-cor="#2dd4bf" data-cor2="#0d9488">💧 Urinário</button>
+  <button data-sistema="musculoesqueletico" data-cor="#f472b6" data-cor2="#db2777">🦴 Musculoesquelético</button>
 </nav>
 
 <main>
   <!-- CARDIOVASCULAR -->
   <section class="sistema ativo" id="cardiovascular">
-    <h2>Sistema Cardiovascular</h2>
+    <div class="cabeca"><div class="icone">❤️</div><h2>Sistema Cardiovascular</h2></div>
     <p class="intro">O coração bombeia o sangue e os vasos o distribuem para todo o corpo, levando oxigênio e nutrientes e recolhendo gás carbônico e resíduos.</p>
 
-    <div class="cartao"><h3>Coração: câmaras e válvulas <span>abrir ▾</span></h3>
+    <div class="cartao"><h3>Coração: câmaras e válvulas <span class="seta">▾</span></h3>
       <div class="corpo">
+        <div>
         <p>Quatro câmaras: átrio direito, ventrículo direito, átrio esquerdo e ventrículo esquerdo. O lado direito recebe sangue venoso e o envia aos pulmões; o lado esquerdo recebe sangue arterial e o envia ao corpo.</p>
         <ul>
           <li><strong>Válvulas atrioventriculares:</strong> tricúspide (direita) e mitral (esquerda).</li>
@@ -75,11 +223,13 @@
           <li>O fechamento das válvulas atrioventriculares gera a <strong>primeira bulha (B1)</strong>; o das semilunares, a <strong>segunda bulha (B2)</strong>.</li>
         </ul>
         <div class="clinica"><strong>Na clínica:</strong> sopro é o som do fluxo turbulento, por válvula estreitada (estenose) ou que não fecha direito (insuficiência).</div>
+        </div>
       </div>
     </div>
 
-    <div class="cartao"><h3>Ciclo cardíaco e débito <span>abrir ▾</span></h3>
+    <div class="cartao"><h3>Ciclo cardíaco e débito <span class="seta">▾</span></h3>
       <div class="corpo">
+        <div>
         <ul>
           <li><strong>Sístole:</strong> contração e ejeção. <strong>Diástole:</strong> relaxamento e enchimento.</li>
           <li><strong>Volume sistólico:</strong> cerca de 70 mL por batimento em repouso.</li>
@@ -87,11 +237,13 @@
           <li>O nodo sinoatrial é o marcapasso natural, 60 a 100 bpm.</li>
         </ul>
         <div class="clinica"><strong>Na clínica:</strong> na insuficiência cardíaca o débito cai e o corpo compensa com taquicardia e retenção de líquido.</div>
+        </div>
       </div>
     </div>
 
-    <div class="cartao"><h3>Vasos: artérias, veias e capilares <span>abrir ▾</span></h3>
+    <div class="cartao"><h3>Vasos: artérias, veias e capilares <span class="seta">▾</span></h3>
       <div class="corpo">
+        <div>
         <ul>
           <li><strong>Artérias:</strong> parede espessa e elástica, levam sangue do coração.</li>
           <li><strong>Veias:</strong> parede fina, válvulas que impedem o refluxo, trazem sangue ao coração.</li>
@@ -99,27 +251,29 @@
           <li>A pressão arterial normal gira em torno de 120 × 80 mmHg.</li>
         </ul>
         <div class="clinica"><strong>Na clínica:</strong> aterosclerose estreita a artéria e pode causar infarto e AVC.</div>
+        </div>
       </div>
     </div>
 
     <div class="quiz" data-resposta="1">
-      <h3>Quiz rápido</h3>
+      <h3>Quiz rápido · teste você</h3>
       <p class="pergunta">Qual válvula fica entre o átrio esquerdo e o ventrículo esquerdo?</p>
-      <button class="opcao">Tricúspide</button>
-      <button class="opcao">Mitral</button>
-      <button class="opcao">Aórtica</button>
-      <button class="opcao">Pulmonar</button>
+      <button class="opcao"><span class="letra">A</span>Tricúspide</button>
+      <button class="opcao"><span class="letra">B</span>Mitral</button>
+      <button class="opcao"><span class="letra">C</span>Aórtica</button>
+      <button class="opcao"><span class="letra">D</span>Pulmonar</button>
       <p class="retorno">A mitral, também chamada bicúspide. A tricúspide fica do lado direito.</p>
     </div>
   </section>
 
   <!-- RESPIRATÓRIO -->
   <section class="sistema" id="respiratorio">
-    <h2>Sistema Respiratório</h2>
+    <div class="cabeca"><div class="icone">🫁</div><h2>Sistema Respiratório</h2></div>
     <p class="intro">Leva oxigênio do ar até o sangue e elimina o gás carbônico, nos alvéolos pulmonares.</p>
 
-    <div class="cartao"><h3>Vias aéreas <span>abrir ▾</span></h3>
+    <div class="cartao"><h3>Vias aéreas <span class="seta">▾</span></h3>
       <div class="corpo">
+        <div>
         <p>Ar entra pelo nariz, passa pela faringe, laringe e traqueia. A traqueia se divide nos brônquios principais, que se ramificam em bronquíolos até os alvéolos.</p>
         <ul>
           <li>A <strong>epiglote</strong> fecha a laringe ao engolir, protegendo a via aérea.</li>
@@ -127,11 +281,13 @@
           <li>A <strong>pleura</strong> reveste os pulmões e reduz o atrito ao respirar.</li>
         </ul>
         <div class="clinica"><strong>Na clínica:</strong> bronquíolo estreitado na asma dificulta principalmente a saída do ar, gerando sibilos.</div>
+        </div>
       </div>
     </div>
 
-    <div class="cartao"><h3>Troca gasosa <span>abrir ▾</span></h3>
+    <div class="cartao"><h3>Troca gasosa <span class="seta">▾</span></h3>
       <div class="corpo">
+        <div>
         <ul>
           <li>Nos alvéolos, o oxigênio passa para o capilar e o gás carbônico sai, por <strong>difusão</strong>.</li>
           <li>O <strong>surfactante</strong> impede o alvéolo de colabar.</li>
@@ -139,49 +295,55 @@
           <li>Frequência respiratória normal no adulto: 12 a 20 por minuto.</li>
         </ul>
         <div class="clinica"><strong>Na clínica:</strong> na pneumonia o alvéolo enche de líquido e pus, e a troca gasosa falha.</div>
+        </div>
       </div>
     </div>
 
-    <div class="cartao"><h3>Mecânica da respiração <span>abrir ▾</span></h3>
+    <div class="cartao"><h3>Mecânica da respiração <span class="seta">▾</span></h3>
       <div class="corpo">
+        <div>
         <ul>
           <li><strong>Inspiração:</strong> diafragma contrai e desce, caixa torácica expande, ar entra.</li>
           <li><strong>Expiração em repouso:</strong> passiva, o diafragma relaxa e o ar sai.</li>
           <li>O centro respiratório fica no <strong>tronco encefálico</strong> e responde principalmente ao gás carbônico.</li>
         </ul>
         <div class="clinica"><strong>Na clínica:</strong> lesão alta da medula pode paralisar o diafragma e exigir ventilação mecânica.</div>
+        </div>
       </div>
     </div>
 
     <div class="quiz" data-resposta="2">
-      <h3>Quiz rápido</h3>
+      <h3>Quiz rápido · teste você</h3>
       <p class="pergunta">Onde acontece a troca de gases entre o ar e o sangue?</p>
-      <button class="opcao">Na traqueia</button>
-      <button class="opcao">Nos brônquios</button>
-      <button class="opcao">Nos alvéolos</button>
-      <button class="opcao">Na pleura</button>
+      <button class="opcao"><span class="letra">A</span>Na traqueia</button>
+      <button class="opcao"><span class="letra">B</span>Nos brônquios</button>
+      <button class="opcao"><span class="letra">C</span>Nos alvéolos</button>
+      <button class="opcao"><span class="letra">D</span>Na pleura</button>
       <p class="retorno">Nos alvéolos, cercados por capilares. É ali que o oxigênio entra no sangue.</p>
     </div>
   </section>
 
   <!-- NERVOSO -->
   <section class="sistema" id="nervoso">
-    <h2>Sistema Nervoso</h2>
+    <div class="cabeca"><div class="icone">🧠</div><h2>Sistema Nervoso</h2></div>
     <p class="intro">Coordena o corpo inteiro: recebe estímulos, interpreta e comanda respostas, do movimento ao pensamento.</p>
 
-    <div class="cartao"><h3>Neurônio e sinapse <span>abrir ▾</span></h3>
+    <div class="cartao"><h3>Neurônio e sinapse <span class="seta">▾</span></h3>
       <div class="corpo">
+        <div>
         <ul>
           <li><strong>Dendritos</strong> recebem, <strong>corpo celular</strong> processa, <strong>axônio</strong> transmite.</li>
           <li>A <strong>bainha de mielina</strong> acelera o impulso nervoso.</li>
           <li>Na <strong>sinapse</strong>, o sinal passa por neurotransmissores, como dopamina, serotonina e acetilcolina.</li>
         </ul>
         <div class="clinica"><strong>Na clínica:</strong> na esclerose múltipla a mielina é atacada e o impulso fica lento ou falha.</div>
+        </div>
       </div>
     </div>
 
-    <div class="cartao"><h3>Encéfalo <span>abrir ▾</span></h3>
+    <div class="cartao"><h3>Encéfalo <span class="seta">▾</span></h3>
       <div class="corpo">
+        <div>
         <ul>
           <li><strong>Cérebro:</strong> pensamento, memória, linguagem e movimento voluntário.</li>
           <li><strong>Cerebelo:</strong> equilíbrio e coordenação motora.</li>
@@ -189,38 +351,42 @@
           <li><strong>Hipotálamo:</strong> temperatura, fome, sede e hormônios.</li>
         </ul>
         <div class="clinica"><strong>Na clínica:</strong> AVC no hemisfério esquerdo costuma afetar a linguagem, pois ali fica a área de Broca na maioria das pessoas.</div>
+        </div>
       </div>
     </div>
 
-    <div class="cartao"><h3>Medula e nervos <span>abrir ▾</span></h3>
+    <div class="cartao"><h3>Medula e nervos <span class="seta">▾</span></h3>
       <div class="corpo">
+        <div>
         <ul>
           <li>A <strong>medula espinhal</strong> leva e traz sinais entre encéfalo e corpo e comanda reflexos.</li>
           <li><strong>Sistema simpático:</strong> luta ou fuga, acelera o coração e dilata a pupila.</li>
           <li><strong>Sistema parassimpático:</strong> repouso e digestão, desacelera o coração.</li>
         </ul>
         <div class="clinica"><strong>Na clínica:</strong> o reflexo patelar testa a integridade do arco reflexo e da medula lombar.</div>
+        </div>
       </div>
     </div>
 
     <div class="quiz" data-resposta="0">
-      <h3>Quiz rápido</h3>
+      <h3>Quiz rápido · teste você</h3>
       <p class="pergunta">Qual estrutura acelera a condução do impulso nervoso?</p>
-      <button class="opcao">Bainha de mielina</button>
-      <button class="opcao">Dendrito</button>
-      <button class="opcao">Sinapse</button>
-      <button class="opcao">Corpo celular</button>
+      <button class="opcao"><span class="letra">A</span>Bainha de mielina</button>
+      <button class="opcao"><span class="letra">B</span>Dendrito</button>
+      <button class="opcao"><span class="letra">C</span>Sinapse</button>
+      <button class="opcao"><span class="letra">D</span>Corpo celular</button>
       <p class="retorno">A bainha de mielina isola o axônio e faz o impulso saltar, bem mais rápido.</p>
     </div>
   </section>
 
   <!-- DIGESTÓRIO -->
   <section class="sistema" id="digestorio">
-    <h2>Sistema Digestório</h2>
+    <div class="cabeca"><div class="icone">🍽️</div><h2>Sistema Digestório</h2></div>
     <p class="intro">Quebra o alimento em nutrientes absorvíveis e elimina o que não serve.</p>
 
-    <div class="cartao"><h3>Trajeto do alimento <span>abrir ▾</span></h3>
+    <div class="cartao"><h3>Trajeto do alimento <span class="seta">▾</span></h3>
       <div class="corpo">
+        <div>
         <p>Boca, faringe, esôfago, estômago, intestino delgado, intestino grosso, reto e ânus.</p>
         <ul>
           <li><strong>Estômago:</strong> ácido clorídrico e pepsina iniciam a digestão de proteínas.</li>
@@ -228,87 +394,97 @@
           <li><strong>Intestino grosso:</strong> absorve água e forma as fezes.</li>
         </ul>
         <div class="clinica"><strong>Na clínica:</strong> refluxo é o ácido do estômago voltando ao esôfago, causando azia.</div>
+        </div>
       </div>
     </div>
 
-    <div class="cartao"><h3>Fígado, vesícula e pâncreas <span>abrir ▾</span></h3>
+    <div class="cartao"><h3>Fígado, vesícula e pâncreas <span class="seta">▾</span></h3>
       <div class="corpo">
+        <div>
         <ul>
           <li><strong>Fígado:</strong> produz bile, metaboliza nutrientes e remédios, desintoxica.</li>
           <li><strong>Vesícula biliar:</strong> armazena a bile, que emulsifica gorduras.</li>
           <li><strong>Pâncreas:</strong> enzimas digestivas e hormônios, insulina e glucagon.</li>
         </ul>
         <div class="clinica"><strong>Na clínica:</strong> pedra na vesícula pode travar a saída da bile e causar cólica forte após comida gordurosa.</div>
+        </div>
       </div>
     </div>
 
     <div class="quiz" data-resposta="3">
-      <h3>Quiz rápido</h3>
+      <h3>Quiz rápido · teste você</h3>
       <p class="pergunta">Onde a maior parte dos nutrientes é absorvida?</p>
-      <button class="opcao">Estômago</button>
-      <button class="opcao">Esôfago</button>
-      <button class="opcao">Intestino grosso</button>
-      <button class="opcao">Intestino delgado</button>
+      <button class="opcao"><span class="letra">A</span>Estômago</button>
+      <button class="opcao"><span class="letra">B</span>Esôfago</button>
+      <button class="opcao"><span class="letra">C</span>Intestino grosso</button>
+      <button class="opcao"><span class="letra">D</span>Intestino delgado</button>
       <p class="retorno">No intestino delgado, graças às vilosidades que multiplicam a superfície de absorção.</p>
     </div>
   </section>
 
   <!-- URINÁRIO -->
   <section class="sistema" id="urinario">
-    <h2>Sistema Urinário</h2>
+    <div class="cabeca"><div class="icone">💧</div><h2>Sistema Urinário</h2></div>
     <p class="intro">Filtra o sangue, elimina resíduos na urina e controla água, sais e pressão arterial.</p>
 
-    <div class="cartao"><h3>Rins e néfron <span>abrir ▾</span></h3>
+    <div class="cartao"><h3>Rins e néfron <span class="seta">▾</span></h3>
       <div class="corpo">
+        <div>
         <ul>
           <li>Cada rim tem cerca de <strong>1 milhão de néfrons</strong>, a unidade filtradora.</li>
           <li>No <strong>glomérulo</strong> o sangue é filtrado; nos <strong>túbulos</strong>, água e sais úteis voltam ao sangue.</li>
           <li>O rim também produz <strong>eritropoetina</strong>, que estimula a produção de hemácias, e ativa a vitamina D.</li>
         </ul>
         <div class="clinica"><strong>Na clínica:</strong> na doença renal crônica caem a filtração e a eritropoetina, gerando anemia.</div>
+        </div>
       </div>
     </div>
 
-    <div class="cartao"><h3>Ureteres, bexiga e uretra <span>abrir ▾</span></h3>
+    <div class="cartao"><h3>Ureteres, bexiga e uretra <span class="seta">▾</span></h3>
       <div class="corpo">
+        <div>
         <ul>
           <li><strong>Ureteres:</strong> levam a urina dos rins à bexiga por peristaltismo.</li>
           <li><strong>Bexiga:</strong> armazena cerca de 400 a 600 mL.</li>
           <li><strong>Uretra:</strong> elimina a urina; na mulher é curta, o que facilita infecção urinária.</li>
         </ul>
         <div class="clinica"><strong>Na clínica:</strong> pedra no ureter causa cólica renal intensa, que irradia para a virilha.</div>
+        </div>
       </div>
     </div>
 
     <div class="quiz" data-resposta="1">
-      <h3>Quiz rápido</h3>
+      <h3>Quiz rápido · teste você</h3>
       <p class="pergunta">Qual é a unidade funcional do rim?</p>
-      <button class="opcao">Alvéolo</button>
-      <button class="opcao">Néfron</button>
-      <button class="opcao">Neurônio</button>
-      <button class="opcao">Vilosidade</button>
+      <button class="opcao"><span class="letra">A</span>Alvéolo</button>
+      <button class="opcao"><span class="letra">B</span>Néfron</button>
+      <button class="opcao"><span class="letra">C</span>Neurônio</button>
+      <button class="opcao"><span class="letra">D</span>Vilosidade</button>
       <p class="retorno">O néfron, formado por glomérulo e túbulos. Cada rim tem cerca de um milhão deles.</p>
     </div>
   </section>
 
   <!-- MUSCULOESQUELÉTICO -->
   <section class="sistema" id="musculoesqueletico">
-    <h2>Sistema Musculoesquelético</h2>
+    <div class="cabeca"><div class="icone">🦴</div><h2>Sistema Musculoesquelético</h2></div>
     <p class="intro">Ossos sustentam e protegem; músculos produzem movimento; articulações ligam tudo.</p>
 
-    <div class="cartao"><h3>Ossos <span>abrir ▾</span></h3>
+    <div class="cartao"><h3>Ossos <span class="seta">▾</span></h3>
       <div class="corpo">
+        <div>
         <ul>
           <li>O adulto tem <strong>206 ossos</strong>.</li>
           <li>Funções: sustentação, proteção de órgãos, alavanca para o movimento, reserva de cálcio e produção de células do sangue na <strong>medula óssea</strong>.</li>
           <li>O osso é tecido vivo: <strong>osteoblastos</strong> formam, <strong>osteoclastos</strong> reabsorvem.</li>
         </ul>
         <div class="clinica"><strong>Na clínica:</strong> na osteoporose a reabsorção vence a formação e o osso fratura fácil, como no colo do fêmur.</div>
+        </div>
       </div>
     </div>
 
-    <div class="cartao"><h3>Músculos <span>abrir ▾</span></h3>
+    <div class="cartao"><h3>Músculos <span class="seta">▾</span></h3>
       <div class="corpo">
+        <div>
         <ul>
           <li><strong>Esquelético:</strong> estriado e voluntário, move o corpo.</li>
           <li><strong>Cardíaco:</strong> estriado e involuntário, só no coração.</li>
@@ -316,11 +492,13 @@
           <li>A contração depende de <strong>actina, miosina, cálcio e ATP</strong>.</li>
         </ul>
         <div class="clinica"><strong>Na clínica:</strong> na miastenia gravis falha a comunicação nervo-músculo e surge fraqueza que piora ao longo do dia.</div>
+        </div>
       </div>
     </div>
 
-    <div class="cartao"><h3>Articulações <span>abrir ▾</span></h3>
+    <div class="cartao"><h3>Articulações <span class="seta">▾</span></h3>
       <div class="corpo">
+        <div>
         <ul>
           <li><strong>Sinoviais:</strong> móveis, com líquido sinovial, como joelho e ombro.</li>
           <li><strong>Cartilaginosas:</strong> pouco móveis, como entre as vértebras.</li>
@@ -328,16 +506,17 @@
           <li><strong>Ligamentos</strong> ligam osso a osso; <strong>tendões</strong> ligam músculo a osso.</li>
         </ul>
         <div class="clinica"><strong>Na clínica:</strong> ruptura do ligamento cruzado anterior é lesão clássica do joelho no esporte.</div>
+        </div>
       </div>
     </div>
 
     <div class="quiz" data-resposta="2">
-      <h3>Quiz rápido</h3>
+      <h3>Quiz rápido · teste você</h3>
       <p class="pergunta">O que liga músculo a osso?</p>
-      <button class="opcao">Ligamento</button>
-      <button class="opcao">Cartilagem</button>
-      <button class="opcao">Tendão</button>
-      <button class="opcao">Fáscia</button>
+      <button class="opcao"><span class="letra">A</span>Ligamento</button>
+      <button class="opcao"><span class="letra">B</span>Cartilagem</button>
+      <button class="opcao"><span class="letra">C</span>Tendão</button>
+      <button class="opcao"><span class="letra">D</span>Fáscia</button>
       <p class="retorno">O tendão. Ligamento liga osso a osso, estabilizando a articulação.</p>
     </div>
   </section>
@@ -349,23 +528,37 @@
 </footer>
 
 <script>
-  // Troca de sistema pelo menu
+  const raiz = document.documentElement;
+
+  // Troca de sistema pelo menu, com a cor de cada sistema
   document.querySelectorAll('#menu button').forEach(function(botao){
     botao.addEventListener('click', function(){
       document.querySelectorAll('#menu button').forEach(b => b.classList.remove('ativo'));
       document.querySelectorAll('.sistema').forEach(s => s.classList.remove('ativo'));
       botao.classList.add('ativo');
       document.getElementById(botao.dataset.sistema).classList.add('ativo');
+      raiz.style.setProperty('--cor', botao.dataset.cor);
+      raiz.style.setProperty('--cor2', botao.dataset.cor2);
+      botao.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
       window.scrollTo({top:0, behavior:'smooth'});
     });
   });
 
-  // Abrir e fechar cartões de resumo
+  // Abrir e fechar cartões de resumo, também pelo teclado
   document.querySelectorAll('.cartao').forEach(function(cartao){
-    cartao.addEventListener('click', function(){
-      cartao.classList.toggle('aberto');
-      const rotulo = cartao.querySelector('h3 span');
-      rotulo.textContent = cartao.classList.contains('aberto') ? 'fechar ▴' : 'abrir ▾';
+    cartao.setAttribute('tabindex', '0');
+    cartao.setAttribute('role', 'button');
+    cartao.setAttribute('aria-expanded', 'false');
+    function alternar(){
+      const aberto = cartao.classList.toggle('aberto');
+      cartao.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+    }
+    cartao.addEventListener('click', alternar);
+    cartao.addEventListener('keydown', function(evento){
+      if (evento.key === 'Enter' || evento.key === ' ') {
+        evento.preventDefault();
+        alternar();
+      }
     });
   });
 
